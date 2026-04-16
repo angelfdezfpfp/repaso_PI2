@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Autoevaluación Proyecto Intermodular | 2º GM Actividades Comerciales</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Inter', 'sans-serif'] },
+                    colors: {
+                        primary: { 50: '#eff6ff', 100: '#dbeafe', 500: '#3b82f6', 600: '#2563eb', 700: '#1d4ed8', 900: '#1e3a8a' },
+                        success: { 50: '#dcfce7', 100: '#bbf7d0', 500: '#22c55e', 600: '#16a34a' },
+                        warning: { 50: '#fef3c7', 100: '#fde68a', 500: '#f59e0b', 600: '#d97706' },
+                        danger: { 50: '#fee2e2', 100: '#fecaca', 500: '#ef4444', 600: '#dc2626' }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .radio-option { transition: all 0.2s ease; cursor: pointer; border: 2px solid #e2e8f0; }
+        .radio-option:hover { border-color: #cbd5e1; }
+        .radio-option.selected-cumple { background-color: #dcfce7; border-color: #22c55e; color: #15803d; font-weight: 600; }
+        .radio-option.selected-parcial { background-color: #fef3c7; border-color: #f59e0b; color: #92400e; font-weight: 600; }
+        .radio-option.selected-nocumple { background-color: #fee2e2; border-color: #ef4444; color: #b91c1c; font-weight: 600; }
+        .accordion-content { max-height: 0; overflow: hidden; transition: max-height 0.4s ease-out; }
+        .accordion-content.open { max-height: 2000px; }
+        @media print {
+            .no-print { display: none !important; }
+            .print-only { display: block !important; }
+            .accordion-content { max-height: none !important; overflow: visible !important; }
+            body { background: white !important; }
+        }
+        .fade-in { animation: fadeIn 0.4s ease-in-out; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased">
+
+    <!-- HEADER -->
+    <header class="no-print bg-white border-b border-slate-200 sticky top-0 z-40 shadow-sm">
+        <div class="max-w-5xl mx-auto px-4 py-4 flex flex-col sm:flex-row justify-between items-center gap-3">
+            <div class="flex items-center gap-3">
+                <div class="bg-primary-600 text-white p-2 rounded-lg">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+                </div>
+                <div>
+                    <h1 class="text-lg font-bold text-slate-900 leading-tight">Autoevaluación Proyecto Intermodular</h1>
+                    <p class="text-xs text-slate-500">2º GM Actividades Comerciales · Módulo 1713 · LOMLOE</p>
+                </div>
+            </div>
+            <div class="flex items-center gap-4">
+                <div class="text-right hidden sm:block">
+                    <p class="text-xs text-slate-400">Progreso de revisión</p>
+                    <div class="w-32 h-2 bg-slate-200 rounded-full mt-1 overflow-hidden">
+                        <div id="global-progress" class="h-full bg-primary-600 rounded-full transition-all duration-500" style="width: 0%"></div>
+                    </div>
+                </div>
+                <button onclick="scrollToSummary()" class="bg-primary-600 hover:bg-primary-700 text-white px-4 py-2 rounded-lg text-sm font-medium transition shadow-sm">
+                    📄 Ver Resumen
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-5xl mx-auto px-4 py-8 space-y-6 no-print">
+        <!-- INFO BANNER -->
+        <div class="bg-blue-50 border-l-4 border-blue-500 p-4 rounded-r-lg">
+            <p class="text-sm text-blue-800">
+                <strong>🎯 Objetivo formativo:</strong> Utiliza esta lista de cotejo para revisar tu Proyecto Intermodular antes de la entrega. No calcula nota numérica. Su propósito es identificar fortalezas y aspectos a consolidar por Resultado de Aprendizaje (RA) y Criterio de Evaluación (CE).
+            </p>
+        </div>
+
+        <!-- CHECKLIST CONTAINER -->
+        <div id="checklist-container" class="space-y-4">
+            <!-- Dynamically generated sections -->
+        </div>
+    </main>
+
+    <!-- FINAL SUMMARY SECTION -->
+    <section id="summary-section" class="max-w-5xl mx-auto px-4 py-8 border-t border-slate-200 mt-8 print-only">
+        <div class="bg-white rounded-xl shadow-md p-6 sm:p-8">
+            <div class="flex justify-between items-center mb-6 border-b pb-4">
+                <h2 class="text-2xl font-bold text-slate-900">📊 Resumen Cualitativo de Revisión</h2>
+                <button onclick="window.print()" class="no-print bg-slate-800 hover:bg-slate-900 text-white px-4 py-2 rounded-lg text-sm font-medium">🖨️ Imprimir / Guardar PDF</button>
+            </div>
+            <div id="summary-content" class="space-y-6 text-slate-700">
+                <p class="text-slate-500 italic">Completa la autoevaluación para generar el informe descriptivo.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="no-print bg-slate-100 border-t border-slate-200 py-6 mt-12">
+        <div class="max-w-5xl mx-auto px-4 text-center text-xs text-slate-500">
+            <p>Herramienta formativa para alumnado de 2.º Grado Medio en Actividades Comerciales.</p>
+            <p class="mt-1">Basado en el currículo oficial del módulo 1713 (Proyecto Intermodular) y el Índice Integrado PI I & II.</p>
+        </div>
+    </footer>
+
+    <script>
+        // ==================== DATA STRUCTURE ====================
+        const checklistSections = [
+            {
+                id: 'intro',
+                title: '1. Introducción del Proyecto',
+                ra: 'RA1: Caracteriza las empresas del sector',
+                ceRef: 'CE a-i',
+                items: [
+                    { id: 'i1', q: '¿Incluye la descripción del proyecto de innovación y del nuevo producto?', ce: 'CE a, b, f' },
+                    { id: 'i2', q: '¿Presenta una sinopsis clara y concisa del producto?', ce: 'CE b' },
+                    { id: 'i3', q: '¿Incluye un Abstract correctamente redactado en inglés?', ce: 'CE d (RA5)' },
+                    { id: 'i4', q: '¿Describe detalladamente la empresa y el sector de actividad?', ce: 'CE a, b, c' },
+                    { id: 'i5', q: '¿Analiza las tendencias actuales del sector y su aplicación al producto?', ce: 'CE e, f' },
+                    { id: 'i6', q: '¿Describe la organización de la prevención de riesgos laborales en la empresa?', ce: 'CE d, e' },
+                    { id: 'i7', q: '¿Especifica la forma jurídica y los trámites necesarios para la creación?', ce: 'CE g' },
+                    { id: 'i8', q: '¿Detalla las obligaciones fiscales y contables básicas?', ce: 'CE h' }
+                ]
+            },
+            {
+                id: 'dev-prod',
+                title: '2.1 Elección y descripción del producto de innovación',
+                ra: 'RA1, RA2: Caracterización empresarial y planteamiento de soluciones',
+                ceRef: 'RA1 CE a, b, e, f | RA2 CE a, d, e, k',
+                items: [
+                    { id: 'd1_1', q: '¿Describe las características técnicas y funcionales del producto?', ce: 'CE a, d' },
+                    { id: 'd1_2', q: '¿Indica el tipo de economía (circular o lineal) y justifica la elección?', ce: 'CE d, e' },
+                    { id: 'd1_3', q: '¿Detalla el packaging, reciclabilidad y ciclo de vida del producto?', ce: 'CE d, e' },
+                    { id: 'd1_4', q: '¿Aplica y justifica principios de ecodiseño en la propuesta?', ce: 'CE d, i' },
+                    { id: 'd1_5', q: '¿Realiza un análisis comparativo exhaustivo con la competencia directa?', ce: 'CE a, b, c' },
+                    { id: 'd1_6', q: '¿Define claramente el público objetivo y su perfil de consumo?', ce: 'CE e, i' },
+                    { id: 'd1_7', q: '¿Establece una estrategia de posicionamiento clara en el mercado?', ce: 'CE e, f' }
+                ]
+            },
+            {
+                id: 'dev-sup',
+                title: '2.2 Proveedores y aprovisionamiento',
+                ra: 'RA2, RA3: Planteamiento de soluciones y planificación de ejecución',
+                ceRef: 'RA2 CE a, f, g | RA3 CE a, b, f',
+                items: [
+                    { id: 'd2_1', q: '¿Define criterios objetivos para la selección de proveedores?', ce: 'CE a, f' },
+                    { id: 'd2_2', q: '¿Presenta una comparación documentada de ofertas?', ce: 'CE c, f' },
+                    { id: 'd2_3', q: '¿Describe los procedimientos de pedidos y canales de comunicación?', ce: 'CE b, f' },
+                    { id: 'd2_4', q: '¿Planifica la gestión de stocks, control de inventarios y previsión de demanda?', ce: 'CE b, c, f' }
+                ]
+            },
+            {
+                id: 'dev-cost',
+                title: '2.3 Costes, precios e inversiones',
+                ra: 'RA2: Viabilidad técnica y económica',
+                ceRef: 'RA2 CE b, e, f, h, i',
+                items: [
+                    { id: 'd3_1', q: '¿Establece estrategias de precios claras y justificadas?', ce: 'CE e, h' },
+                    { id: 'd3_2', q: '¿Compara los precios propuestos con los de la competencia?', ce: 'CE a, b' },
+                    { id: 'd3_3', q: '¿Detalla el plan de inversiones inicial y de mantenimiento?', ce: 'CE f, h, i' },
+                    { id: 'd3_4', q: '¿Identifica y justifica las fuentes de financiación disponibles?', ce: 'CE h, i' }
+                ]
+            },
+            {
+                id: 'dev-mkt',
+                title: '2.4 Estrategia comercial y de marketing',
+                ra: 'RA2, RA5: Diseño del proyecto y transmisión estructurada',
+                ceRef: 'RA2 CE d, i, k | RA5 CE a, c',
+                items: [
+                    { id: 'd4_1', q: '¿Incluye un argumentario de ventas estructurado y persuasivo?', ce: 'CE k' },
+                    { id: 'd4_2', q: '¿Organiza y temporaliza el lanzamiento del producto?', ce: 'CE d, i' },
+                    { id: 'd4_3', q: '¿Define acciones promocionales concretas y medibles?', ce: 'CE d, k' },
+                    { id: 'd4_4', q: '¿Incorpora un plan de marketing digital operativo?', ce: 'CE d, i' },
+                    { id: 'd4_5', q: '¿Establece una estrategia de comunicación digital coherente?', ce: 'CE i, k' },
+                    { id: 'd4_6', q: '¿Compara y justifica las diferencias entre lanzamiento físico y digital?', ce: 'CE d, k' },
+                    { id: 'd4_7', q: '¿Diseña o describe material publicitario adaptado al target?', ce: 'CE k' }
+                ]
+            },
+            {
+                id: 'dev-cs',
+                title: '2.5 Atención al cliente y calidad del servicio',
+                ra: 'RA4, RA5: Seguimiento, control y comunicación',
+                ceRef: 'RA4 CE a, b, f | RA5 CE a, c',
+                items: [
+                    { id: 'd5_1', q: '¿Define indicadores claros de calidad en la atención comercial?', ce: 'CE b, c' },
+                    { id: 'd5_2', q: '¿Establece procedimientos válidos para medir la satisfacción del cliente?', ce: 'CE a, b, d' },
+                    { id: 'd5_3', q: '¿Incluye protocolos claros para la gestión de quejas y reclamaciones?', ce: 'CE c, e' }
+                ]
+            },
+            {
+                id: 'conc',
+                title: '3. Conclusiones',
+                ra: 'RA4, RA5: Evaluación y comunicación reflexiva',
+                ceRef: 'RA4 CE a, f | RA5 CE a, b',
+                items: [
+                    { id: 'c1', q: '¿Incluye una reflexión personal fundamentada sobre los aprendizajes adquiridos?', ce: 'CE a, f' },
+                    { id: 'c2', q: '¿Presenta una valoración crítica y objetiva del producto/proyecto?', ce: 'CE b, c' },
+                    { id: 'c3', q: '¿Relaciona explícitamente el proyecto con la futura inserción laboral?', ce: 'CE f' }
+                ]
+            },
+            {
+                id: 'annex',
+                title: '4. Anexos y documentación técnica',
+                ra: 'RA3, RA4, RA5: Planificación, seguimiento y documentación',
+                ceRef: 'RA3 CE f, i | RA4 CE a, f | RA5 CE c, d',
+                items: [
+                    { id: 'a1', q: '¿Gestiona toda la documentación en la nube de forma accesible y segura?', ce: 'CE f, i' },
+                    { id: 'a2', q: '¿Mantiene una estructura de carpetas y archivos lógica y profesional?', ce: 'CE f' },
+                    { id: 'a3', q: '¿Incluye cronogramas, gráficos, presupuestos, inventarios y borradores generados?', ce: 'CE a, b, f' }
+                ]
+            }
+        ];
+
+        // State management
+        let userSelections = {};
+        const statuses = ['cumple', 'parcial', 'nocumple'];
+        const statusLabels = { cumple: '✅ Cumplido', parcial: '⚠️ Parcial', nocumple: '❌ No cumplido' };
+        const statusColors = { cumple: 'selected-cumple', parcial: 'selected-parcial', nocumple: 'selected-nocumple' };
+
+        // ==================== RENDER ENGINE ====================
+        function init() {
+            const container = document.getElementById('checklist-container');
+            container.innerHTML = '';
+
+            checklistSections.forEach((sec, idx) => {
+                const sectionEl = document.createElement('div');
+                sectionEl.className = 'bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden';
+                
+                // Header
+                const header = document.createElement('div');
+                header.className = 'flex justify-between items-center p-4 sm:p-5 cursor-pointer hover:bg-slate-50 transition bg-slate-50/50';
+                header.onclick = () => toggleAccordion(`acc-${sec.id}`);
+                header.innerHTML = `
+                    <div>
+                        <h3 class="font-bold text-slate-800 text-base sm:text-lg">${sec.title}</h3>
+                        <div class="flex flex-wrap gap-2 mt-1 text-xs">
+                            <span class="bg-blue-100 text-blue-800 px-2 py-0.5 rounded font-medium">${sec.ra}</span>
+                            <span class="bg-slate-200 text-slate-600 px-2 py-0.5 rounded font-mono">Ref: ${sec.ceRef}</span>
+                        </div>
+                    </div>
+                    <svg id="icon-acc-${sec.id}" class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                `;
+
+                // Content
+                const content = document.createElement('div');
+                content.id = `acc-${sec.id}`;
+                content.className = 'accordion-content bg-white';
+                
+                let itemsHTML = '<div class="p-4 sm:p-6 space-y-4">';
+                sec.items.forEach(item => {
+                    itemsHTML += `
+                        <div class="border-b border-slate-100 pb-4 last:border-0 last:pb-0">
+                            <p class="font-medium text-slate-700 mb-3 flex gap-2">
+                                <span class="text-slate-400 font-mono text-sm mt-1">${item.id.toUpperCase()}</span>
+                                <span>${item.q}</span>
+                            </p>
+                            <div class="flex flex-wrap sm:flex-nowrap gap-2 pl-6">
+                                ${statuses.map(st => `
+                                    <button onclick="selectStatus('${item.id}', '${st}')" 
+                                        id="btn-${item.id}-${st}" 
+                                        class="radio-option flex-1 py-2 px-3 rounded-lg text-sm text-center border-2 border-slate-200 bg-white hover:bg-slate-50 ${st === 'nocumple' ? 'text-red-600' : st === 'parcial' ? 'text-amber-600' : 'text-green-600'}">
+                                        ${statusLabels[st]}
+                                    </button>
+                                `).join('')}
+                            </div>
+                            <p class="text-xs text-slate-400 mt-2 pl-6 font-mono">Vinculado: ${item.ce}</p>
+                        </div>
+                    `;
+                });
+                itemsHTML += '</div>';
+                content.innerHTML = itemsHTML;
+
+                sectionEl.appendChild(header);
+                sectionEl.appendChild(content);
+                container.appendChild(sectionEl);
+            });
+        }
+
+        // ==================== INTERACTION LOGIC ====================
+        function toggleAccordion(id) {
+            const el = document.getElementById(id);
+            const icon = document.getElementById(`icon-${id}`);
+            el.classList.toggle('open');
+            icon.classList.toggle('rotate-180');
+        }
+
+        function selectStatus(itemId, status) {
+            // Remove previous
+            statuses.forEach(s => {
+                document.getElementById(`btn-${itemId}-${s}`).className = document.getElementById(`btn-${itemId}-${s}`).className.replace(/selected-\w+/g, '').trim();
+            });
+            
+            // Apply new
+            userSelections[itemId] = status;
+            document.getElementById(`btn-${itemId}-${status}`).classList.add(statusColors[status]);
+            
+            updateProgress();
+            generateSummary();
+        }
+
+        function updateProgress() {
+            const total = Object.values(checklistSections).flatMap(s => s.items).length;
+            const answered = Object.keys(userSelections).length;
+            const pct = Math.round((answered / total) * 100);
+            document.getElementById('global-progress').style.width = `${pct}%`;
+        }
+
+        function scrollToSummary() {
+            document.getElementById('summary-section').scrollIntoView({ behavior: 'smooth' });
+            generateSummary();
+        }
+
+        // ==================== FEEDBACK GENERATOR ====================
+        function generateSummary() {
+            const container = document.getElementById('summary-content');
+            if (Object.keys(userSelections).length < 3) {
+                container.innerHTML = '<p class="text-slate-500 italic text-center py-8">Selecciona al menos 3 criterios para generar el análisis cualitativo.</p>';
+                return;
+            }
+
+            // Group by RA
+            const raFeedback = {
+                'RA1': { cumple: 0, parcial: 0, nocumple: 0, name: 'Caracterización empresarial y sectorial' },
+                'RA2': { cumple: 0, parcial: 0, nocumple: 0, name: 'Planteamiento de soluciones y viabilidad' },
+                'RA3': { cumple: 0, parcial: 0, nocumple: 0, name: 'Planificación y logística del proyecto' },
+                'RA4': { cumple: 0, parcial: 0, nocumple: 0, name: 'Seguimiento, control y calidad' },
+                'RA5': { cumple: 0, parcial: 0, nocumple: 0, name: 'Comunicación estructurada y documentación' }
+            };
+
+            checklistSections.forEach(sec => {
+                sec.items.forEach(item => {
+                    const status = userSelections[item.id];
+                    if (!status) return;
+                    
+                    // Extract RA from sec.ceRef (simplified mapping for logic)
+                    const ras = sec.ra.match(/RA\d/g) || ['RA2'];
+                    ras.forEach(r => {
+                        if (raFeedback[r]) raFeedback[r][status]++;
+                    });
+                });
+            });
+
+            let html = `<div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">`;
+            
+            for (const [ra, data] of Object.entries(raFeedback)) {
+                const total = data.cumple + data.parcial + data.nocumple;
+                if (total === 0) continue;
+                
+                let state, advice, color;
+                if (data.nocumple === 0 && data.parcial <= 1) {
+                    state = 'Correctamente trabajado';
+                    advice = 'Demuestra dominio de los criterios evaluados. Puedes dar por consolidado este bloque.';
+                    color = 'green';
+                } else if (data.nocumple <= 1 && data.parcial > data.cumple) {
+                    state = 'Trabajado con aspectos a consolidar';
+                    advice = 'Revisa los criterios marcados como parciales. Es recomendable profundizar en la justificación técnica o añadir documentación de soporte antes de la entrega.';
+                    color = 'yellow';
+                } else {
+                    state = 'Presenta carencias significativas';
+                    advice = 'Debes revisar y ampliar urgentemente los apartados vinculados. Faltan elementos estructurales o descriptivos clave para la evaluación positiva de este resultado.';
+                    color = 'red';
+                }
+
+                html += `
+                    <div class="bg-white border border-slate-200 rounded-lg p-4">
+                        <div class="flex justify-between items-start mb-2">
+                            <h4 class="font-bold text-slate-800">${ra}: ${data.name}</h4>
+                            <span class="px-2 py-1 rounded text-xs font-bold ${color === 'green' ? 'bg-green-100 text-green-800' : color === 'yellow' ? 'bg-yellow-100 text-yellow-800' : 'bg-red-100 text-red-800'}">${state}</span>
+                        </div>
+                        <p class="text-sm text-slate-600 leading-relaxed">${advice}</p>
+                        <div class="mt-2 text-xs text-slate-400 font-mono">Respondido: ${data.cumple + data.parcial + data.nocumple} criterios</div>
+                    </div>
+                `;
+            }
+            html += `</div>`;
+
+            // Sections needing attention
+            html += `<div class="mt-6 bg-slate-50 border border-slate-200 rounded-lg p-5">
+                <h3 class="font-bold text-slate-800 mb-3 flex items-center gap-2">📌 Apartados del índice a revisar o ampliar</h3>
+                <ul class="space-y-2 text-sm text-slate-700">`;
+            
+            const needsReview = [];
+            checklistSections.forEach(sec => {
+                const secItems = sec.items.map(i => userSelections[i.id]).filter(s => s === 'nocumple' || s === 'parcial');
+                if (secItems.length > sec.items.length / 2) {
+                    needsReview.push(`<li class="flex items-center gap-2"><span class="w-1.5 h-1.5 bg-amber-500 rounded-full"></span><strong>${sec.title}</strong>: Prioriza la inclusión de documentación faltante o la ampliación del análisis.</li>`);
+                }
+            });
+
+            if (needsReview.length > 0) {
+                html += needsReview.join('');
+            } else {
+                html += `<li class="text-slate-500 italic">No se detectan apartados críticos pendientes. Tu proyecto muestra una estructura sólida.</li>`;
+            }
+            html += `</ul></div>`;
+
+            html += `<div class="mt-6 p-4 bg-blue-50 border border-blue-200 rounded-lg text-sm text-blue-800">
+                <strong>💡 Nota para el alumnado:</strong> Este informe es orientativo y formativo. No sustituye la rúbrica de evaluación del profesorado. Úsalo como guía de revisión final para asegurar que todos los Resultados de Aprendizaje están debidamente evidenciados.
+            </div>`;
+
+            container.innerHTML = html;
+        }
+
+        // Initialize on load
+        document.addEventListener('DOMContentLoaded', () => {
+            init();
+            generateSummary();
+        });
+    </script>
+</body>
+</html>
